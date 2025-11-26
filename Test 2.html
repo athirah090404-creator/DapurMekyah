@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rasa Kelantan - Pesan Makanan Online</title>
+    <style>
+	/* HEADER DENGAN LOGO BESAR */
+header {
+    background: linear-gradient(to right, #c47a2b, #d9a566);
+    color: white;
+    padding: 1.5rem 1rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    justify-content: center;
+    text-align: left;
+}
+
+.logo-image {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.main-logo {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: white;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+    line-height: 1.1;
+}
+
+.tagline {
+    font-style: italic;
+    font-size: 1.1rem;
+    opacity: 0.9;
+    color: #f9f2e7;
+    margin-top: 0.5rem;
+}
+
+/* Untuk mobile responsive */
+@media (max-width: 768px) {
+    .logo-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+    
+    .logo-image {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .main-logo {
+        font-size: 2rem;
+    }
+    
+    .tagline {
+        font-size: 1rem;
+    }
+}
+
+/* Untuk mobile responsive */
+@media (max-width: 768px) {
+    .logo-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+    
+    .logo-image {
+        width: 100px;  /* BESAR untuk mobile */
+        height: 100px; /* BESAR untuk mobile */
+    }
+    
+    .main-logo {
+        font-size: 2rem; /* BESAR untuk mobile */
+    }
+    
+    .tagline {
+        font-size: 1rem; /* BESAR untuk mobile */
+    }
+}
+
+.tagline {
+    font-style: italic;
+    font-size: 1rem;
+    opacity: 0.9;
+    color: #f9f2e7;
+    margin-top: 0.3rem;
+}
+
+/* Untuk mobile responsive */
+@media (max-width: 768px) {
+    .logo-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+    
+    .logo-image {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .main-logo {
+        font-size: 1.8rem;
+    }
+    
+    .tagline {
+        font-size: 0.9rem;
+    }
+}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #fef9f3;
+            color: #5c3d2e;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(to right, #c47a2b, #d9a566);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        .tagline {
+            font-style: italic;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .category-tab {
+            background: white;
+            border: 2px solid #e9c9a5;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            color: #7d4e2a;
+        }
+
+        .category-tab.active {
+            background: #c47a2b;
+            color: white;
+            border-color: #c47a2b;
+        }
+
+        .category-tab:hover:not(.active) {
+            background: #f9f2e7;
+            border-color: #c47a2b;
+        }
+
+        .menu-section {
+            margin-bottom: 3rem;
+            display: none;
+        }
+
+        .menu-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #8b5a2b;
+            font-size: 1.8rem;
+            border-bottom: 2px solid #e9c9a5;
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-item {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .item-image {
+            width: 100%;
+            height: 180px;
+            object-fit: contain;
+            background-color: #f9f2e7;
+            padding: 10px;
+            border-bottom: 1px solid #f0e6d6;
+        }
+
+        .item-details {
+            padding: 1.5rem;
+        }
+
+        .item-name {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #7d4e2a;
+        }
+
+        .item-description {
+            color: #8c7b6b;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .item-price {
+            font-weight: bold;
+            color: #c47a2b;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .special-badge {
+            background: #e74c3c;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-left: 0.5rem;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .quantity-btn {
+            background: #e9c9a5;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .quantity-btn:hover {
+            background: #d9a566;
+        }
+
+        .quantity {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin: 0 1rem;
+        }
+
+        .order-summary {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+            margin-top: 2rem;
+            position: sticky;
+            top: 2rem;
+        }
+
+        .summary-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: #7d4e2a;
+            text-align: center;
+            border-bottom: 2px solid #e9c9a5;
+            padding-bottom: 0.5rem;
+        }
+
+        .order-items {
+            margin-bottom: 1.5rem;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #f0e6d6;
+        }
+
+        .order-item:last-child {
+            border-bottom: none;
+        }
+
+        .order-item-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .delete-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            font-size: 0.8rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .delete-btn:hover {
+            background: #c0392b;
+        }
+
+        .discount-section {
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background: #f9f2e7;
+            border-radius: 8px;
+        }
+
+        .discount-input {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .discount-input input {
+            flex: 1;
+            padding: 0.8rem;
+            border: 1px solid #e9c9a5;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .discount-input button {
+            background: #c47a2b;
+            color: white;
+            border: none;
+            padding: 0 1.2rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .discount-input button:hover {
+            background: #a86624;
+        }
+
+        .payment-section {
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background: #f9f2e7;
+            border-radius: 8px;
+        }
+
+        .payment-options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .payment-option {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.8rem;
+            border: 2px solid #e9c9a5;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .payment-option:hover {
+            background: #f3e5d0;
+        }
+
+        .payment-option.selected {
+            background: #e9c9a5;
+            border-color: #c47a2b;
+        }
+
+        .payment-option input {
+            display: none;
+        }
+
+        .payment-icon {
+            font-size: 1.5rem;
+        }
+
+        .payment-details {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #f3e5d0;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .payment-details.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .totals {
+            margin-top: 1.5rem;
+        }
+
+        .total-line {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.8rem;
+            padding: 0.5rem 0;
+        }
+
+        .total-line.final {
+            font-weight: bold;
+            font-size: 1.2rem;
+            border-top: 2px solid #e9c9a5;
+            padding-top: 1rem;
+            margin-top: 1rem;
+            color: #7d4e2a;
+        }
+
+        .checkout-btn {
+            background: #c47a2b;
+            color: white;
+            border: none;
+            padding: 1rem;
+            width: 100%;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 1.5rem;
+            transition: background 0.3s;
+        }
+
+        .checkout-btn:hover {
+            background: #a86624;
+        }
+
+        .discount-message {
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            text-align: center;
+            padding: 0.5rem;
+            border-radius: 4px;
+        }
+
+        .discount-success {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .discount-error {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        footer {
+            background: #7d4e2a;
+            color: #f9f2e7;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        @media (min-width: 992px) {
+            .main-content {
+                display: grid;
+                grid-template-columns: 2fr 1fr;
+                gap: 3rem;
+            }
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 2rem;
+            color: #8c7b6b;
+        }
+
+        .drink-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .drink-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid #e9c9a5;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .drink-name {
+            font-weight: 500;
+            color: #7d4e2a;
+        }
+
+        .drink-price {
+            color: #c47a2b;
+            font-weight: bold;
+        }
+		/* QR Code Styles */
+.qr-section {
+    margin: 1.5rem 0;
+    padding: 1.5rem;
+    background: white;
+    border-radius: 12px;
+    border: 2px solid #e9c9a5;
+}
+
+.qr-container {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+}
+
+.qr-code {
+    width: 200px;
+    height: 200px;
+    border: 2px solid #ddd;
+    border-radius: 12px;
+    padding: 10px;
+    background: white;
+}
+
+.qr-instructions {
+    flex: 1;
+}
+
+.qr-instructions ul {
+    margin: 0.5rem 0;
+    padding-left: 1.5rem;
+}
+
+.qr-instructions li {
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+/* Bank Details */
+.bank-details {
+    margin: 1.5rem 0;
+    padding: 1.5rem;
+    background: #f8f9fa;
+    border-radius: 12px;
+    border-left: 4px solid #c47a2b;
+}
+
+.bank-info p {
+    margin: 0.5rem 0;
+    font-size: 0.95rem;
+}
+
+/* Upload Proof Section */
+.proof-section {
+    margin: 1.5rem 0;
+    padding: 1.5rem;
+    background: #f8f9fa;
+    border-radius: 12px;
+}
+
+.upload-area {
+    border: 2px dashed #c47a2b;
+    border-radius: 8px;
+    padding: 2rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: rgba(196, 122, 43, 0.05);
+}
+
+.upload-area:hover {
+    background: rgba(196, 122, 43, 0.1);
+    border-color: #a86624;
+}
+
+.upload-placeholder .upload-icon {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.uploaded-file {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem;
+    background: #e8f5e8;
+    border: 1px solid #4caf50;
+    border-radius: 8px;
+    margin-top: 1rem;
+}
+
+.file-name {
+    color: #2e7d32;
+    font-weight: 500;
+}
+
+.remove-file {
+    background: #f44336;
+    color: white;
+    border: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* WhatsApp Button */
+.whatsapp-section {
+    margin: 1.5rem 0;
+    padding: 1.5rem;
+    background: #25D366;
+    color: white;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.whatsapp-btn {
+    display: inline-block;
+    background: white;
+    color: #25D366;
+    padding: 0.8rem 1.5rem;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.whatsapp-btn:hover {
+    background: #f0f0f0;
+    transform: translateY(-2px);
+}
+
+/* Payment Status */
+.payment-status {
+    margin: 1rem 0;
+    padding: 1rem;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.payment-pending {
+    background: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeaa7;
+}
+
+.payment-completed {
+    background: #d1edff;
+    color: #0b5ed7;
+    border: 1px solid #b6d4fe;
+}
+
+@media (max-width: 768px) {
+    .qr-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .qr-code {
+        width: 180px;
+        height: 180px;
+        margin: 0 auto;
+    }
+}
+    </style>
+</head>
+<body>
+   <header>
+    <div class="header-content">
+        <div class="logo-container">
+            <img src="images/logo.png" alt="Dapur Mekyah" class="logo-image">
+            <div class="logo-text">
+                <div class="main-logo">DAPUR MEKYAH</div>
+                <div class="tagline">Rasa Warisan, Sentuhan Bonda</div>
+            </div>
+        </div>
+    </div>
+</header>
+
+    <div class="container">
+        <div class="category-tabs">
+            <div class="category-tab active" data-category="makanan-utama">Makanan Utama</div>
+            <div class="category-tab" data-category="pembuka-selera">Pembuka Selera</div>
+            <div class="category-tab" data-category="minuman">Minuman</div>
+            <div class="category-tab" data-category="dessert">Dessert</div>
+        </div>
+
+        <div class="main-content">
+            <div class="menu-sections">
+                <!-- Makanan Utama -->
+                <div class="menu-section active" id="makanan-utama">
+                    <h2 class="section-title">Menu Utama</h2>
+                    <div class="menu-items">
+                        <!-- Nasi Kerabu -->
+                        <div class="menu-item">
+                            <img src="images/nasi kerabu biru.jpg" alt="Nasi Kerabu" class="item-image">
+                            <div class="item-details">
+                                <h3 class="item-name">Nasi Kerabu</h3>
+                                <p class="item-description">Nasi berwarna biru dengan ulam-ulaman, serunding dan budu.</p>
+                                <div class="item-price">RM 8.90</div>
+                                <div class="quantity-controls">
+                                    <button class="quantity-btn minus" data-item="nasi-kerabu">-</button>
+                                    <span class="quantity" id="nasi-kerabu-quantity">0</span>
+                                    <button class="quantity-btn plus" data-item="nasi-kerabu">+</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Laksam -->
+                        <div class="menu-item">
+                            <img src="images/laksam.jpg" alt="Laksam" class="item-image">
+                            <div class="item-details">
+                                <h3 class="item-name">Laksam</h3>
+                                <p class="item-description">Laksa lemak dengan kuah santan dan ulam-ulaman.</p>
+                                <div class="item-price">RM 7.50</div>
+                                <div class="quantity-controls">
+                                    <button class="quantity-btn minus" data-item="laksam">-</button>
+                                    <span class="quantity" id="laksam-quantity">0</span>
+                                    <button class="quantity-btn plus" data-item="laksam">+</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ketupat Sotong -->
+                        <div class="menu-item">
+                            <img src="images/ketupatsotong.jpg" alt="Ketupat Sotong" class="item-image">
+                            <div class="item-details">
+                                <h3 class="item-name">Ketupat Sotong</h3>
+                                <p class="item-description">Sotong diisi dengan beras pulut dan dimasak dengan rempah.</p>
+                                <div class="item-price">RM 12.90</div>
+                                <div class="quantity-controls">
+                                    <button class="quantity-btn minus" data-item="ketupat-sotong">-</button>
+                                    <span class="quantity" id="ketupat-sotong-quantity">0</span>
+                                    <button class="quantity-btn plus" data-item="ketupat-sotong">+</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Nasi Tumpang -->
+                        <div class="menu-item">
+                            <img src="images/nasi tumpang.jpg" alt="Nasi Tumpang" class="item-image">
+                            <div class="item-details">
+                                <h3 class="item-name">Nasi Tumpang</h3>
+                                <p class="item-description">Nasi dibungkus dengan lauk-pauk bertingkat dalam daun pisang.</p>
+                                <div class="item-price">RM 9.50</div>
+                                <div class="quantity-controls">
+                                    <button class="quantity-btn minus" data-item="nasi-tumpang">-</button>
+                                    <span class="quantity" id="nasi-tumpang-quantity">0</span>
+                                    <button class="quantity-btn plus" data-item="nasi-tumpang">+</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Nasi Kak Wok -->
+                        <div class="menu-item">
+                            <img src="images/kak wok.jpg" alt="Nasi Kak Wok" class="item-image">
+                            <div class="item-details">
+                                <h3 class="item-name">Nasi Kak Wok</h3>
+                                <p class="item-description">Nasi goreng Kelantan dengan rasa yang unik dan istimewa.</p>
+                                <div class="item-price">RM 8.00</div>
+                                <div class="quantity-controls">
+                                    <button class="quantity-btn minus" data-item="nasi-kak-wok">-</button>
+                                    <span class="quantity" id="nasi-kak-wok-quantity">0</span>
+                                    <button class="quantity-btn plus" data-item="nasi-kak-wok">+</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Kerabu Perut -->
+                        <div class="menu-item">
+                            <img src="images/kerabu perut.jpg" alt="Kerabu Perut" class="item-image">
+                            <div class="item-details">
+                                <h3 class="item-name">Kerabu Perut</h3>
+                                <p class="item-description">Salad tradisional dengan perut lembu dan rempah segar.</p>
+                                <div class="item-price">RM 10.50</div>
+                                <div class="quantity-controls">
+                                    <button class="quantity-btn minus" data-item="kerabu-perut">-</button>
+                                    <span class="quantity" id="kerabu-perut-quantity">0</span>
+                                    <button class="quantity-btn plus" data-item="kerabu-perut">+</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sup Belut -->
+                        <div class="menu-item">
+                            <img src="images/sub belut.jpg" alt="Sup Belut" class="item-image">
+                            <div class="item-details">
+                                <h3 class="item-name">Sup Belut</h3>
+                                <p class="item-description">Sup tradisional dengan belut segar dan rempah wangi.</p>
+                                <div class="item-price">RM 11.90</div>
+                                <div class="quantity-controls">
+                                    <button class="quantity-btn minus" data-item="sup-belut">-</button>
+                                    <span class="quantity" id="sup-belut-quantity">0</span>
+                                    <button class="quantity-btn plus" data-item="sup-belut">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pembuka Selera -->
+                <div class="menu-section" id="pembuka-selera">
+                    <h2 class="section-title">Pembuka Selera</h2>
+                    <div class="menu-items">
+                        <!-- Keropok Lekor -->
+                        <div class="menu-item">
+                            <img src="images/keropok.jpg" alt="Keropok Lekor" class="item-image">
+                            <div class="item-details">
+                                <h3 class="item-name">Keropok Lekor</h3>
+                                <p class="item-description">Snek tradisional Kelantan diperbuat daripada isi ikan.</p>
+                                <div class="item-price">RM 5.00</div>
+                                <div class="quantity-controls">
+                                    <button class="quantity-btn minus" data-item="keropok-lekor">-</button>
+                                    <span class="quantity" id="keropok-lekor-quantity">0</span>
+                                    <button class="quantity-btn plus" data-item="keropok-lekor">+</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cucur udang -->
+                        <div class="menu-item">
+                            <img src="images/cucur.jpg" alt="Cucur" class="item-image">
+                            <div class="item-details">
+                                <h3 class="item-name">cucur udang</h3>
+                                <p class="item-description">Gorengan tepung dengan udang dan sayuran segar.</p>
+                                <div class="item-price">RM 4.50</div>
+                                <div class="quantity-controls">
+                                    <button class="quantity-btn minus" data-item="cucur udang">-</button>
+                                    <span class="quantity" id="cucur-quantity">0</span>
+                                    <button class="quantity-btn plus" data-item="cucur udang">+</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Lempeng -->
+                        <div class="menu-item">
+                            <img src="images/lempeng.jpg" alt="Lempeng" class="item-image">
+                            <div class="item-details">
+                                <h3 class="item-name">Lempeng</h3>
+                                <p class="item-description">Lempeng tradisional dengan kelapa parut dan sambal.</p>
+                                <div class="item-price">RM 3.50</div>
+                                <div class="quantity-controls">
+                                    <button class="quantity-btn minus" data-item="lempeng">-</button>
+                                    <span class="quantity" id="lempeng-quantity">0</span>
+                                    <button class="quantity-btn plus" data-item="lempeng">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Minuman -->
+                <div class="menu-section" id="minuman">
+                    <h2 class="section-title">Minuman Tradisional</h2>
+                    
+                    <!-- Teh Ais Float SPECIAL dengan gambar -->
+                    <div class="menu-items">
+                        <div class="menu-item">
+                            <img src="images/teh ais.jpg" alt="Teh Ais Float" class="item-image">
+                            <div class="item-details">
+                                <h3 class="item-name">Teh Ais Float <span class="special-badge">SPECIAL</span></h3>
+                                <p class="item-description">Teh tarik dengan ais krim vanila float yang menyegarkan.</p>
+                                <div class="item-price">RM 6.50</div>
+                                <div class="quantity-controls">
+                                    <button class="quantity-btn minus" data-item="teh-ais-float">-</button>
+                                    <span class="quantity" id="teh-ais-float-quantity">0</span>
+                                    <button class="quantity-btn plus" data-item="teh-ais-float">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Senarai 30 jenis minuman tanpa gambar -->
+                    <div class="drink-list">
+                        <div class="drink-item">
+                            <span class="drink-name">Air Sirap Selasih</span>
+                            <span class="drink-price">RM 3.50</span>
+                            <div class="quantity-controls">
+                                <button class="quantity-btn minus" data-item="sirap-selasih">-</button>
+                                <span class="quantity" id="sirap-selasih-quantity">0</span>
+                                <button class="quantity-btn plus" data-item="sirap-selasih">+</button>
+                            </div>
+                        </div>
+                        <div class="drink-item">
+                            <span class="drink-name">Teh Tarik</span>
+                            <span class="drink-price">RM 4.00</span>
+                            <div class="quantity-controls">
+                                <button class="quantity-btn minus" data-item="teh-tarik">-</button>
+                                <span class="quantity" id="teh-tarik-quantity">0</span>
+                                <button class="quantity-btn plus" data-item="teh-tarik">+</button>
+                            </div>
+                        </div>
+                        <div class="drink-item">
+                            <span class="drink-name">Air Cincau</span>
+                            <span class="drink-price">RM 4.50</span>
+                            <div class="quantity-controls">
+                                <button class="quantity-btn minus" data-item="air-cincau">-</button>
+                                <span class="quantity" id="air-cincau-quantity">0</span>
+                                <button class="quantity-btn plus" data-item="air-cincau">+</button>
+                            </div>
+                        </div>
+                        <div class="drink-item">
+                            <span class="drink-name">Kopi O</span>
+                            <span class="drink-price">RM 3.00</span>
+                            <div class="quantity-controls">
+                                <button class="quantity-btn minus" data-item="kopi-o">-</button>
+                                <span class="quantity" id="kopi-o-quantity">0</span>
+                                <button class="quantity-btn plus" data-item="kopi-o">+</button>
+                            </div>
+                        </div>
+                        <div class="drink-item">
+                            <span class="drink-name">Limau Ais</span>
+                            <span class="drink-price">RM 3.50</span>
+                            <div class="quantity-controls">
+                                <button class="quantity-btn minus" data-item="limau-ais">-</button>
+                                <span class="quantity" id="limau-ais-quantity">0</span>
+                                <button class="quantity-btn plus" data-item="limau-ais">+</button>
+                            </div>
+                        </div>
+                        <div class="drink-item">
+                            <span class="drink-name">Milo Ais</span>
+                            <span class="drink-price">RM 4.50</span>
+                            <div class="quantity-controls">
+                                <button class="quantity-btn minus" data-item="milo-ais">-</button>
+                                <span class="quantity" id="milo-ais-quantity">0</span>
+                                <button class="quantity-btn plus" data-item="milo-ais">+</button>
+                            </div>
+                        </div>
+                        <div class="drink-item">
+                            <span class="drink-name">Sirap Bandung</span>
+                            <span class="drink-price">RM 4.00</span>
+                            <div class="quantity-controls">
+                                <button class="quantity-btn minus" data-item="sirap-bandung">-</button>
+                                <span class="quantity" id="sirap-bandung-quantity">0</span>
+                                <button class="quantity-btn plus" data-item="sirap-bandung">+</button>
+                            </div>
+                        </div>
+                        <div class="drink-item">
+                            <span class="drink-name">Air Kelapa Muda</span>
+                            <span class="drink-price">RM 5.00</span>
+                            <div class="quantity-controls">
+                                <button class="quantity-btn minus" data-item="kelapa-muda">-</button>
+                                <span class="quantity" id="kelapa-muda-quantity">0</span>
+                                <button class="quantity-btn plus" data-item="kelapa-muda">+</button>
+                            </div>
+                        </div>
+                        <div class="drink-item">
+                            <span class="drink-name">Teh O Ais Limau</span>
+                            <span class="drink-price">RM 3.80</span>
+                            <div class="quantity-controls">
+                                <button class="quantity-btn minus" data-item="teh-o-ais-limau">-</button>
+                                <span class="quantity" id="teh-o-ais-limau-quantity">0</span>
+                                <button class="quantity-btn plus" data-item="teh-o-ais-limau">+</button>
+                            </div>
+                        </div>
+                        <div class="drink-item">
+                            <span class="drink-name">Kopi Susu</span>
+                            <span class="drink-price">RM 4.20</span>
+                            <div class="quantity-controls">
+                                <button class="quantity-btn minus" data-item="kopi-susu">-</button>
+                                <span class="quantity" id="kopi-susu-quantity">0</span>
+                                <button class="quantity-btn plus" data-item="kopi-susu">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dessert -->
+                <div class="menu-section" id="dessert">
+                    <h2 class="section-title">Dessert & Kuih-Muih</h2>
+                    <div class="menu-items">
+                        <!-- Nekbat -->
+                        <div class="menu-item">
+                            <img src="images/nekbat.jpg" alt="Nekbat" class="item-image">
+                            <div class="item-details">
+                                <h3 class="item-name">Nekbat</h3>
+                                <p class="item-description">Kuih tradisional Kelantan yang rangup dan manis.</p>
+                                <div class="item-price">RM 5.50</div>
+                                <div class="quantity-controls">
+                                    <button class="quantity-btn minus" data-item="nekbat">-</button>
+                                    <span class="quantity" id="nekbat-quantity">0</span>
+                                    <button class="quantity-btn plus" data-item="nekbat">+</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ais Krim Kelapa -->
+                        <div class="menu-item">
+                            <img src="images/aiskrim.jpg" alt="Ais Krim Kelapa" class="item-image">
+                            <div class="item-details">
+                                <h3 class="item-name">Ais Krim Kelapa</h3>
+                                <p class="item-description">Ais krim homemade dengan perisa kelapa asli.</p>
+                                <div class="item-price">RM 6.00</div>
+                                <div class="quantity-controls">
+                                    <button class="quantity-btn minus" data-item="ais-krim-kelapa">-</button>
+                                    <span class="quantity" id="ais-krim-kelapa-quantity">0</span>
+                                    <button class="quantity-btn plus" data-item="ais-krim-kelapa">+</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ABC -->
+                        <div class="menu-item">
+                            <img src="images/abc.jpg" alt="ABC" class="item-image">
+                            <div class="item-details">
+                                <h3 class="item-name">ABC (Ais Batu Campur)</h3>
+                                <p class="item-description">Campuran ais, sirup, kacang dan jagung dalam santan.</p>
+                                <div class="item-price">RM 5.00</div>
+                                <div class="quantity-controls">
+                                    <button class="quantity-btn minus" data-item="abc">-</button>
+                                    <span class="quantity" id="abc-quantity">0</span>
+                                    <button class="quantity-btn plus" data-item="abc">+</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cendol -->
+                        <div class="menu-item">
+                            <img src="images/cendol.jpg" alt="Cendol" class="item-image">
+                            <div class="item-details">
+                                <h3 class="item-name">Cendol</h3>
+                                <p class="item-description">Minuman pencuci mulut dengan cendol, gula melaka dan santan.</p>
+                                <div class="item-price">RM 4.50</div>
+                                <div class="quantity-controls">
+                                    <button class="quantity-btn minus" data-item="cendol">-</button>
+                                    <span class="quantity" id="cendol-quantity">0</span>
+                                    <button class="quantity-btn plus" data-item="cendol">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="order-summary">
+                <h2 class="summary-title">Ringkasan Pesanan</h2>
+                <div class="order-items" id="order-items">
+                    <div class="empty-cart">Tiada item dalam pesanan</div>
+                </div>
+
+                <div class="discount-section">
+                    <h3>Kod Diskaun</h3>
+                    <div class="discount-input">
+                        <input type="text" id="discount-code" placeholder="Masukkan kod diskaun">
+                        <button id="apply-discount">Guna</button>
+                    </div>
+                    <div id="discount-message" class="discount-message"></div>
+                </div>
+
+               <div class="payment-section">
+    <h3>Pilihan Pembayaran</h3>
+    <div class="payment-options">
+        <label class="payment-option" id="pay-counter">
+            <input type="radio" name="payment" value="counter" checked>
+            <span class="payment-icon">💵</span>
+            <span>Bayar di Kaunter</span>
+        </label>
+        <label class="payment-option" id="pay-online">
+            <input type="radio" name="payment" value="online">
+            <span class="payment-icon">💳</span>
+            <span>Bayar Online</span>
+        </label>
+    </div>
+    
+    <div class="payment-details" id="online-payment-details">
+        <h4>Pembayaran Online</h4>
+        
+        <!-- QR Code Section -->
+        <div class="qr-section">
+            <div class="qr-container">
+               <img src="images/qr.jpg" alt="qr" class="qr">
+                <div class="qr-instructions">
+                    <p><strong>Scan QR Code untuk bayar:</strong></p>
+                    <ul>
+                        <li>Buka app e-wallet (Touch 'n Go, Boost, dll)</li>
+                        <li>Scan QR code di atas</li>
+                        <li>Masukkan jumlah: <span id="qr-amount">RM 0.00</span></li>
+                        <li>Hantar bukti bayaran melalui WhatsApp</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Manual Transfer Details -->
+        <div class="bank-details">
+            <h5>Atau Bank Transfer:</h5>
+            <div class="bank-info">
+                <p><strong>Bank:</strong> Maybank</p>
+                <p><strong>Nama:</strong> DAPUR MEKYAH ENTERPRISE</p>
+                <p><strong>No. Akaun:</strong> 1234 5678 9012</p>
+            </div>
+        </div>
+
+
+        <!-- WhatsApp Contact -->
+        <div class="whatsapp-section">
+            <p><strong>Hantar bukti melalui WhatsApp:</strong></p>
+            <a href="https://wa.me/601110382980?text=Saya%20telah%20membuat%20pembayaran%20untuk%20pesanan%20Dapur%20Mekyah" 
+               class="whatsapp-btn" target="_blank">
+                📱 Hantar Bukti di WhatsApp
+            </a>
+        </div>
+    </div>
+</div>
+                    <div class="payment-details" id="online-payment-details">
+                        <h4>Maklumat Pembayaran Online</h4>
+                        <p>Pilih kaedah pembayaran:</p>
+                        <div style="margin-top: 0.5rem;">
+                            <label style="display: block; margin-bottom: 0.5rem;">
+                                <input type="radio" name="online-method" value="card"> Kad Kredit/Debit
+                            </label>
+                            <label style="display: block; margin-bottom: 0.5rem;">
+                                <input type="radio" name="online-method" value="tng"> Touch 'n Go eWallet
+                            </label>
+                            <label style="display: block;">
+                                <input type="radio" name="online-method" value="boost"> Boost
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="totals">
+                    <div class="total-line">
+                        <span>Subtotal:</span>
+                        <span id="subtotal">RM 0.00</span>
+                    </div>
+                    <div class="total-line">
+                        <span>Caj Perkhidmatan (5%):</span>
+                        <span id="service-charge">RM 0.00</span>
+                    </div>
+                    <div class="total-line">
+                        <span>Diskaun:</span>
+                        <span id="discount-amount">RM 0.00</span>
+                    </div>
+                    <div class="total-line final">
+                        <span>Jumlah:</span>
+                        <span id="total">RM 0.00</span>
+                    </div>
+                </div>
+
+                <button class="checkout-btn" id="checkout-btn">Selesaikan Pesanan</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Rasa Kelantan &copy; 2023 - Semua Hak Cipta Terpelihara</p>
+        <p>Hubungi Kami: 09-123 4567 | WhatsApp: 012-345 6789</p>
+    </footer>
+
+    <script>
+        // Data menu
+        const menuItems = {
+            // Makanan Utama
+            'nasi-kerabu': { name: 'Nasi Kerabu', price: 8.90, category: 'makanan-utama' },
+            'laksam': { name: 'Laksam', price: 7.50, category: 'makanan-utama' },
+            'ketupat-sotong': { name: 'Ketupat Sotong', price: 12.90, category: 'makanan-utama' },
+            'nasi-tumpang': { name: 'Nasi Tumpang', price: 9.50, category: 'makanan-utama' },
+            'nasi-kak-wok': { name: 'Nasi Kak Wok', price: 8.00, category: 'makanan-utama' },
+            'kerabu-perut': { name: 'Kerabu Perut', price: 10.50, category: 'makanan-utama' },
+            'sup-belut': { name: 'Sup Belut', price: 11.90, category: 'makanan-utama' },
+            
+            // Pembuka Selera
+            'keropok-lekor': { name: 'Keropok Lekor', price: 5.00, category: 'pembuka-selera' },
+            'cucur': { name: 'Cucur', price: 4.50, category: 'pembuka-selera' },
+            'lempeng': { name: 'Lempeng', price: 3.50, category: 'pembuka-selera' },
+            
+            // Minuman
+            'teh-ais-float': { name: 'Teh Ais Float', price: 6.50, category: 'minuman' },
+            'sirap-selasih': { name: 'Air Sirap Selasih', price: 3.50, category: 'minuman' },
+            'teh-tarik': { name: 'Teh Tarik', price: 4.00, category: 'minuman' },
+            'air-cincau': { name: 'Air Cincau', price: 4.50, category: 'minuman' },
+            'kopi-o': { name: 'Kopi O', price: 3.00, category: 'minuman' },
+            'limau-ais': { name: 'Limau Ais', price: 3.50, category: 'minuman' },
+            'milo-ais': { name: 'Milo Ais', price: 4.50, category: 'minuman' },
+            'sirap-bandung': { name: 'Sirap Bandung', price: 4.00, category: 'minuman' },
+            'kelapa-muda': { name: 'Air Kelapa Muda', price: 5.00, category: 'minuman' },
+            'teh-o-ais-limau': { name: 'Teh O Ais Limau', price: 3.80, category: 'minuman' },
+            'kopi-susu': { name: 'Kopi Susu', price: 4.20, category: 'minuman' },
+            
+            // Dessert
+            'nekbat': { name: 'Nekbat', price: 5.50, category: 'dessert' },
+            'ais-krim-kelapa': { name: 'Ais Krim Kelapa', price: 6.00, category: 'dessert' },
+            'abc': { name: 'ABC', price: 5.00, category: 'dessert' },
+            'cendol': { name: 'Cendol', price: 4.50, category: 'dessert' }
+        };
+
+        // Data kod diskaun
+        const discountCodes = {
+            'NURIN123': 10, // 10% diskaun
+            'MEKYAH': 5,    // 5% diskaun
+            'TSK2': 15     // 15% diskaun
+        };
+
+        // State aplikasi
+        let order = {};
+        let appliedDiscount = null;
+        let paymentMethod = 'counter';
+
+        // Fungsi untuk menukar kategori menu
+        function switchCategory(categoryId) {
+            // Sembunyikan semua kategori
+            document.querySelectorAll('.menu-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Tunjukkan kategori yang dipilih
+            document.getElementById(categoryId).classList.add('active');
+            
+            // Update tab aktif
+            document.querySelectorAll('.category-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelector(`.category-tab[data-category="${categoryId}"]`).classList.add('active');
+        }
+
+        // Fungsi untuk mengemas kini kuantiti item
+        function updateQuantity(itemId, change) {
+            if (!order[itemId]) {
+                order[itemId] = 0;
+            }
+            
+            order[itemId] += change;
+            
+            if (order[itemId] < 0) {
+                order[itemId] = 0;
+            }
+            
+            // Update UI
+            document.getElementById(`${itemId}-quantity`).textContent = order[itemId];
+            
+            // Update ringkasan pesanan
+            updateOrderSummary();
+        }
+
+        // Fungsi untuk delete item dari order
+        function deleteOrderItem(itemId) {
+            // Delete item dari order
+            delete order[itemId];
+            
+            // Reset quantity dalam menu kepada 0
+            document.getElementById(`${itemId}-quantity`).textContent = '0';
+            
+            // Update ringkasan pesanan
+            updateOrderSummary();
+        }
+
+        // Fungsi untuk mengemas kini ringkasan pesanan
+        function updateOrderSummary() {
+            const orderItemsContainer = document.getElementById('order-items');
+            const subtotalElement = document.getElementById('subtotal');
+            const serviceChargeElement = document.getElementById('service-charge');
+            const discountAmountElement = document.getElementById('discount-amount');
+            const totalElement = document.getElementById('total');
+            
+            // Kosongkan container
+            orderItemsContainer.innerHTML = '';
+            
+            // Kira jumlah
+            let subtotal = 0;
+            let hasItems = false;
+            
+            for (const itemId in order) {
+                if (order[itemId] > 0) {
+                    hasItems = true;
+                    const item = menuItems[itemId];
+                    const itemTotal = item.price * order[itemId];
+                    subtotal += itemTotal;
+                    
+                    // Tambah item ke ringkasan dengan butang delete
+                    const orderItemElement = document.createElement('div');
+                    orderItemElement.className = 'order-item';
+                    orderItemElement.innerHTML = `
+                        <div class="order-item-info">
+                            <span>${item.name} (${order[itemId]})</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <span>RM ${itemTotal.toFixed(2)}</span>
+                            <button class="delete-btn" onclick="deleteOrderItem('${itemId}')" title="Padam item">×</button>
+                        </div>
+                    `;
+                    orderItemsContainer.appendChild(orderItemElement);
+                }
+            }
+            
+            // Jika tiada item, tunjukkan mesej
+            if (!hasItems) {
+                orderItemsContainer.innerHTML = '<div class="empty-cart">Tiada item dalam pesanan</div>';
+            }
+            
+            // Kira caj perkhidmatan (5%)
+            const serviceCharge = subtotal * 0.05;
+            
+            // Kira jumlah diskaun
+            let discountAmount = 0;
+            if (appliedDiscount) {
+                discountAmount = subtotal * (appliedDiscount / 100);
+            }
+            
+            // Kira jumlah akhir
+            const total = subtotal + serviceCharge - discountAmount;
+            
+            // Update UI
+            subtotalElement.textContent = `RM ${subtotal.toFixed(2)}`;
+            serviceChargeElement.textContent = `RM ${serviceCharge.toFixed(2)}`;
+            discountAmountElement.textContent = `RM ${discountAmount.toFixed(2)}`;
+            totalElement.textContent = `RM ${total.toFixed(2)}`;
+        }
+
+        // Fungsi untuk menggunakan kod diskaun
+        function applyDiscount() {
+            const discountCode = document.getElementById('discount-code').value.trim().toUpperCase();
+            const discountMessage = document.getElementById('discount-message');
+            
+            if (discountCodes[discountCode]) {
+                appliedDiscount = discountCodes[discountCode];
+                discountMessage.textContent = `Kod diskaun berjaya digunakan! Anda mendapat ${appliedDiscount}% diskaun.`;
+                discountMessage.className = 'discount-message discount-success';
+                updateOrderSummary();
+            } else {
+                appliedDiscount = null;
+                discountMessage.textContent = 'Kod diskaun tidak sah. Sila cuba lagi.';
+                discountMessage.className = 'discount-message discount-error';
+                updateOrderSummary();
+            }
+        }
+
+        // Fungsi untuk checkout
+        function checkout() {
+            const total = parseFloat(document.getElementById('total').textContent.replace('RM ', ''));
+            
+            if (total <= 0) {
+                alert('Sila tambah sekurang-kurangnya satu item sebelum checkout.');
+                return;
+            }
+            
+            let paymentMessage = '';
+            if (paymentMethod === 'counter') {
+                paymentMessage = 'Anda akan membayar di kaunter apabila mengambil pesanan.';
+            } else {
+                paymentMessage = 'Anda akan diarahkan ke halaman pembayaran online.';
+            }
+            
+            alert(`Terima kasih atas pesanan anda! Jumlah yang perlu dibayar: RM ${total.toFixed(2)}. ${paymentMessage}`);
+            
+            // Reset pesanan
+            order = {};
+            appliedDiscount = null;
+            document.getElementById('discount-code').value = '';
+            document.getElementById('discount-message').textContent = '';
+            document.getElementById('discount-message').className = 'discount-message';
+            
+            // Reset kuantiti UI
+            for (const itemId in menuItems) {
+                const quantityElement = document.getElementById(`${itemId}-quantity`);
+                if (quantityElement) {
+                    quantityElement.textContent = '0';
+                }
+            }
+            
+            updateOrderSummary();
+        }
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Event listeners untuk tab kategori
+            document.querySelectorAll('.category-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const categoryId = this.getAttribute('data-category');
+                    switchCategory(categoryId);
+                });
+            });
+            
+            // Tambah event listeners untuk butang kuantiti
+            const plusButtons = document.querySelectorAll('.quantity-btn.plus');
+            const minusButtons = document.querySelectorAll('.quantity-btn.minus');
+            
+            plusButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const itemId = this.getAttribute('data-item');
+                    updateQuantity(itemId, 1);
+                });
+            });
+            
+            minusButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const itemId = this.getAttribute('data-item');
+                    updateQuantity(itemId, -1);
+                });
+            });
+            
+            // Event listener untuk butang guna diskaun
+            document.getElementById('apply-discount').addEventListener('click', applyDiscount);
+            
+            // Event listener untuk butang checkout
+            document.getElementById('checkout-btn').addEventListener('click', checkout);
+            
+            // Event listener untuk tekan Enter pada input diskaun
+            document.getElementById('discount-code').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    applyDiscount();
+                }
+            });
+            
+            // Event listeners untuk pilihan pembayaran
+            document.getElementById('pay-counter').addEventListener('click', function() {
+                paymentMethod = 'counter';
+                document.getElementById('online-payment-details').classList.remove('active');
+                document.querySelectorAll('.payment-option').forEach(option => {
+                    option.classList.remove('selected');
+                });
+                this.classList.add('selected');
+            });
+            
+            document.getElementById('pay-online').addEventListener('click', function() {
+                paymentMethod = 'online';
+                document.getElementById('online-payment-details').classList.add('active');
+                document.querySelectorAll('.payment-option').forEach(option => {
+                    option.classList.remove('selected');
+                });
+                this.classList.add('selected');
+            });
+            
+            // Set pembayaran di kaunter sebagai pilihan default
+            document.getElementById('pay-counter').classList.add('selected');
+        });
+    </script>
+</body>
+</html>
